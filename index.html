@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RallyPoint – Find Your Tennis Academy</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f9f9f7;color:#1a1a18}
+  a{text-decoration:none;color:inherit}
+
+  /* NAV */
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;background:#fff;border-bottom:1px solid #e8e8e4;position:sticky;top:0;z-index:100}
+  .logo{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+  .logo span{color:#1D9E75}
+  .nav-links{display:flex;gap:24px;align-items:center}
+  .nav-link{font-size:14px;color:#666;cursor:pointer;background:none;border:none;padding:0}
+  .nav-link:hover{color:#1a1a18}
+  .nav-btn{font-size:14px;padding:8px 18px;border-radius:8px;background:#1D9E75;color:#fff;border:none;cursor:pointer;font-weight:500}
+  .nav-btn:hover{background:#0F6E56}
+
+  /* HERO */
+  .hero{padding:64px 32px 48px;text-align:center;background:#fff;border-bottom:1px solid #e8e8e4}
+  .hero h1{font-size:36px;font-weight:600;line-height:1.2;margin-bottom:14px;letter-spacing:-0.5px}
+  .hero h1 span{color:#1D9E75}
+  .hero p{font-size:16px;color:#666;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.6}
+  .search-bar{display:flex;gap:10px;max-width:540px;margin:0 auto 24px}
+  .search-bar input{flex:1;padding:12px 16px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff;outline:none}
+  .search-bar input:focus{border-color:#1D9E75}
+  .search-btn{padding:12px 24px;background:#1D9E75;color:#fff;border:none;border-radius:10px;font-size:15px;cursor:pointer;font-weight:500}
+  .search-btn:hover{background:#0F6E56}
+
+  /* FILTERS */
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+  .filter-pill{padding:7px 16px;border:1px solid #ddd;border-radius:20px;font-size:13px;cursor:pointer;background:#fff;color:#555;transition:all .15s}
+  .filter-pill:hover{border-color:#1D9E75;color:#1D9E75}
+  .filter-pill.active{background:#1D9E75;color:#fff;border-color:#1D9E75}
+  .utr-filters{display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .utr-filters label{font-size:13px;color:#666}
+  .utr-filters input[type=range]{width:100px;accent-color:#1D9E75}
+  .utr-filters span{font-size:13px;font-weight:600;color:#1a1a18;min-width:18px}
+
+  /* MAIN */
+  .main{max-width:1100px;margin:0 auto;padding:32px}
+  .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+  .section-title{font-size:16px;font-weight:600}
+  .result-count{font-size:13px;color:#888}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+
+  /* CARD */
+  .card{background:#fff;border:1px solid #e8e8e4;border-radius:14px;padding:20px;cursor:pointer;transition:border-color .15s,transform .1s}
+  .card:hover{border-color:#1D9E75;transform:translateY(-1px)}
+  .card.featured{border:2px solid #1D9E75}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+  .card-name{font-size:15px;font-weight:600;line-height:1.3}
+  .card-loc{font-size:12px;color:#888;margin-top:3px}
+  .feat-badge{font-size:11px;padding:3px 10px;background:#E1F5EE;color:#0F6E56;border-radius:20px;white-space:nowrap;flex-shrink:0;font-weight:500}
+  .utr-label{font-size:12px;color:#888;margin-bottom:6px}
+  .utr-bar{background:#f0f0ee;border-radius:4px;height:9px;position:relative}
+  .utr-fill{height:100%;border-radius:4px;background:#1D9E75;position:absolute}
+  .utr-ticks{display:flex;justify-content:space-between;margin-top:4px}
+  .utr-tick{display:flex;flex-direction:column;align-items:center}
+  .utr-tick-line{width:1px;height:3px;background:#e0e0de}
+  .utr-tick-num{font-size:9px;color:#ccc;margin-top:1px}
+  .utr-tick-num.in-range{color:#1D9E75;font-weight:700}
+  .utr-skill-row{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;color:#bbb}
+  .utr-skill-seg{text-align:center;flex:1}
+  .card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tag{font-size:11px;padding:4px 9px;background:#f4f4f2;border-radius:6px;color:#555}
+  .card-footer{margin-top:14px;padding-top:12px;border-top:1px solid #f0f0ee;display:flex;align-items:center;justify-content:space-between}
+  .price{font-size:13px;color:#666;font-weight:500}
+  .contact-btn{font-size:12px;padding:6px 14px;background:transparent;border:1px solid #ddd;border-radius:8px;cursor:pointer;color:#1a1a18;font-weight:500;transition:all .15s}
+  .contact-btn:hover{border-color:#1D9E75;color:#1D9E75}
+
+  .detail-utr-bar{background:#f0f0ee;border-radius:5px;height:12px;position:relative}
+  .detail-utr-fill{height:100%;border-radius:5px;background:#1D9E75;position:absolute}
+  .detail-utr-ticks{display:flex;justify-content:space-between;margin-top:5px}
+  .detail-utr-tick{display:flex;flex-direction:column;align-items:center}
+  .detail-utr-tick-line{width:1px;height:4px;background:#e0e0de}
+  .detail-utr-tick-num{font-size:10px;color:#ccc;margin-top:2px}
+  .detail-utr-tick-num.in-range{color:#1D9E75;font-weight:700;font-size:11px}
+  .detail-skill-row{display:flex;justify-content:space-between;margin-top:8px;font-size:10px;color:#aaa}
+  .detail-skill-seg{text-align:center;flex:1}
+  #page-detail{display:none}
+  .detail-wrap{max-width:640px;margin:0 auto;padding:32px}
+  .back-btn{font-size:14px;color:#1D9E75;background:none;border:none;cursor:pointer;margin-bottom:20px;padding:0;font-weight:500}
+  .back-btn:hover{text-decoration:underline}
+  .detail-card{background:#fff;border:1px solid #e8e8e4;border-radius:16px;overflow:hidden}
+  .detail-header{padding:24px;border-bottom:1px solid #f0f0ee}
+  .detail-name{font-size:22px;font-weight:600;margin-bottom:4px}
+  .detail-loc{font-size:14px;color:#888}
+  .detail-body{padding:24px}
+  .detail-section{margin-bottom:20px}
+  .detail-section-title{font-size:12px;color:#888;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:10px;font-weight:500}
+  .detail-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f4f4f2;font-size:14px}
+  .detail-row:last-child{border-bottom:none}
+  .detail-row .label{color:#888}
+  .detail-cta{width:100%;padding:13px;background:#1D9E75;color:#fff;border:none;border-radius:10px;font-size:15px;cursor:pointer;font-weight:500;margin-top:8px}
+  .detail-cta:hover{background:#0F6E56}
+
+  /* EMPTY */
+  .empty{text-align:center;padding:64px 20px;color:#888;font-size:15px}
+  .empty-icon{font-size:32px;margin-bottom:12px}
+
+  /* FOOTER */
+  footer{background:#fff;border-top:1px solid #e8e8e4;padding:32px;text-align:center;margin-top:64px}
+  footer p{font-size:13px;color:#aaa}
+</style>
+</head>
+<body>
+
+<!-- HOME PAGE -->
+<div id="page-home">
+  <nav class="nav">
+    <div class="logo">Rally<span>Point</span></div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="document.getElementById('search-input').focus()">Academies</button>
+      <button class="nav-link" onclick="alert('Coming soon: list your academy and reach international players!')">List your academy</button>
+      <button class="nav-btn">Sign up</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Find the right tennis academy<br><span>anywhere in the world</span></h1>
+    <p>Search by UTR rating, location, and training level. Stop guessing where to train.</p>
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="Search by name, city, or country..." oninput="filterCards()">
+      <button class="search-btn">Search</button>
+    </div>
+    <div class="filters">
+      <button class="filter-pill active" onclick="setCountry('all',this)">All countries</button>
+      <button class="filter-pill" onclick="setCountry('Italy',this)">Italy</button>
+      <button class="filter-pill" onclick="setCountry('Spain',this)">Spain</button>
+      <button class="filter-pill" onclick="setCountry('USA',this)">USA</button>
+      <button class="filter-pill" onclick="setCountry('France',this)">France</button>
+      <button class="filter-pill" onclick="setCountry('Belgium',this)">Belgium</button>
+      <button class="filter-pill" onclick="setCountry('Australia',this)">Australia</button>
+      <button class="filter-pill" onclick="setCountry('Serbia',this)">Serbia</button>
+    </div>
+    <div class="utr-filters">
+      <label>UTR range:</label>
+      <label>Min</label>
+      <input type="range" min="1" max="16" value="1" step="1" id="utr-min" oninput="updateUTRLabel();filterCards()">
+      <span id="utr-min-label">1</span>
+      <label>Max</label>
+      <input type="range" min="1" max="16" value="16" step="1" id="utr-max" oninput="updateUTRLabel();filterCards()">
+      <span id="utr-max-label">16</span>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="section-header">
+      <span class="section-title">Tennis academies</span>
+      <span class="result-count" id="result-count">20 results</span>
+    </div>
+    <div class="grid" id="academy-grid"></div>
+    <div class="empty" id="no-results" style="display:none">
+      <div class="empty-icon">🎾</div>
+      No academies match your filters. Try adjusting your search.
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo" style="margin-bottom:8px">Rally<span style="color:#1D9E75">Point</span></div>
+    <p>The global directory for tennis training. Built for players, by players.</p>
+  </footer>
+</div>
+
+<!-- DETAIL PAGE -->
+<div id="page-detail">
+  <nav class="nav">
+    <div class="logo">Rally<span style="color:#1D9E75">Point</span></div>
+    <div class="nav-links">
+      <button class="nav-link" onclick="closeDetail()">Back to academies</button>
+      <button class="nav-btn">Sign up</button>
+    </div>
+  </nav>
+  <div class="detail-wrap">
+    <button class="back-btn" onclick="closeDetail()">← Back to academies</button>
+    <div class="detail-card">
+      <div class="detail-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="detail-name" id="d-name"></div>
+            <div class="detail-loc" id="d-loc"></div>
+          </div>
+          <div id="d-badge"></div>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-section">
+          <div class="detail-section-title">Training level</div>
+          <div style="font-size:13px;color:#555;margin-bottom:8px" id="d-utr-text"></div>
+          <div class="detail-utr-bar">
+            <div class="detail-utr-fill" id="d-utr-fill"></div>
+          </div>
+          <div class="detail-utr-ticks" id="d-utr-ticks"></div>
+          <div class="detail-skill-row">
+            <span class="detail-skill-seg">Beginner</span>
+            <span class="detail-skill-seg">Recreational</span>
+            <span class="detail-skill-seg">Competitive</span>
+            <span class="detail-skill-seg">Pro</span>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">Details</div>
+          <div id="d-details"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">Programs offered</div>
+          <div id="d-tags" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        </div>
+        <button class="detail-cta" onclick="alert('Contact form coming soon! For now, search the academy name to find their website.')">Contact this academy</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const academies = [
+  {id:1,name:"Rafa Nadal Academy",country:"Spain",city:"Mallorca",utr_min:8,utr_max:14,featured:true,price:"€2,800/wk",programs:["High performance","Junior elite","Pro training"],intensity:"High"},
+  {id:2,name:"JC Ferrero Equelite",country:"Spain",city:"Valencia",utr_min:9,utr_max:14,featured:true,price:"€2,400/wk",programs:["High performance","Junior"],intensity:"High"},
+  {id:3,name:"Sanchez-Casal Academy",country:"Spain",city:"Barcelona",utr_min:8,utr_max:13,featured:false,price:"€2,200/wk",programs:["Junior","College prep","Adult"],intensity:"Medium"},
+  {id:4,name:"IMG Academy",country:"USA",city:"Florida",utr_min:9,utr_max:14,featured:true,price:"$3,200/wk",programs:["High performance","Junior elite","Boarding"],intensity:"High"},
+  {id:5,name:"USTA National Campus",country:"USA",city:"Florida",utr_min:6,utr_max:12,featured:false,price:"$1,800/wk",programs:["Junior","Adult competitive"],intensity:"Medium"},
+  {id:6,name:"Evert Tennis Academy",country:"USA",city:"Florida",utr_min:8,utr_max:13,featured:false,price:"$2,100/wk",programs:["Junior","High performance"],intensity:"High"},
+  {id:7,name:"Piatti Tennis Center",country:"Italy",city:"Bordighera",utr_min:10,utr_max:15,featured:true,price:"€3,000/wk",programs:["High performance","Pro"],intensity:"High"},
+  {id:8,name:"Rome Tennis Academy",country:"Italy",city:"Rome",utr_min:7,utr_max:11,featured:false,price:"€900/wk",programs:["Junior","Adult","Study abroad"],intensity:"Medium"},
+  {id:9,name:"Tennis Club Parioli",country:"Italy",city:"Rome",utr_min:8,utr_max:12,featured:false,price:"€700/wk",programs:["Junior","Adult recreational"],intensity:"Low"},
+  {id:10,name:"Canottieri Aniene",country:"Italy",city:"Rome",utr_min:9,utr_max:13,featured:false,price:"€850/wk",programs:["Competitive","Junior"],intensity:"Medium"},
+  {id:11,name:"Mouratoglou Academy",country:"France",city:"Nice",utr_min:8,utr_max:14,featured:true,price:"€2,600/wk",programs:["High performance","Junior elite","Pro"],intensity:"High"},
+  {id:12,name:"Barcelona Tennis Academy",country:"Spain",city:"Barcelona",utr_min:7,utr_max:12,featured:false,price:"€1,400/wk",programs:["Junior","Adult","Recreational"],intensity:"Medium"},
+  {id:13,name:"Weil Tennis Academy",country:"USA",city:"California",utr_min:9,utr_max:14,featured:false,price:"$2,400/wk",programs:["High performance","College prep"],intensity:"High"},
+  {id:14,name:"Saddlebrook Academy",country:"USA",city:"Florida",utr_min:7,utr_max:12,featured:false,price:"$1,600/wk",programs:["Junior","Adult"],intensity:"Medium"},
+  {id:15,name:"Kim Clijsters Academy",country:"Belgium",city:"Bree",utr_min:7,utr_max:12,featured:false,price:"€1,200/wk",programs:["Junior","High performance","Adult"],intensity:"Medium"},
+  {id:16,name:"Tipsarevic Tennis Academy",country:"Serbia",city:"Belgrade",utr_min:8,utr_max:13,featured:false,price:"€900/wk",programs:["High performance","Junior"],intensity:"High"},
+  {id:17,name:"BTT Tennis Academy",country:"Spain",city:"Barcelona",utr_min:7,utr_max:12,featured:false,price:"€1,100/wk",programs:["Junior","Recreational"],intensity:"Low"},
+  {id:18,name:"Etruria Tennis Academy",country:"Italy",city:"Tuscany",utr_min:7,utr_max:11,featured:false,price:"€750/wk",programs:["Junior","Adult recreational"],intensity:"Low"},
+  {id:19,name:"Good to Great Tennis",country:"USA",city:"New York",utr_min:9,utr_max:14,featured:false,price:"$2,000/wk",programs:["High performance","Junior elite"],intensity:"High"},
+  {id:20,name:"AIS Tennis Program",country:"Australia",city:"Canberra",utr_min:9,utr_max:14,featured:false,price:"A$1,800/wk",programs:["High performance","Junior national"],intensity:"High"},
+];
+
+let activeCountry = 'all';
+
+function setCountry(c, el) {
+  activeCountry = c;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  filterCards();
+}
+
+function updateUTRLabel() {
+  document.getElementById('utr-min-label').textContent = document.getElementById('utr-min').value;
+  document.getElementById('utr-max-label').textContent = document.getElementById('utr-max').value;
+}
+
+function filterCards() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const uMin = parseInt(document.getElementById('utr-min').value);
+  const uMax = parseInt(document.getElementById('utr-max').value);
+  const filtered = academies.filter(a => {
+    const matchCountry = activeCountry === 'all' || a.country === activeCountry;
+    const matchSearch = !q || a.name.toLowerCase().includes(q) || a.country.toLowerCase().includes(q) || a.city.toLowerCase().includes(q);
+    const matchUTR = a.utr_max >= uMin && a.utr_min <= uMax;
+    return matchCountry && matchSearch && matchUTR;
+  });
+  renderCards(filtered);
+}
+
+function renderCards(list) {
+  const grid = document.getElementById('academy-grid');
+  const noRes = document.getElementById('no-results');
+  document.getElementById('result-count').textContent = list.length + ' result' + (list.length !== 1 ? 's' : '');
+  if (!list.length) { grid.innerHTML = ''; noRes.style.display = 'block'; return; }
+  noRes.style.display = 'none';
+  const sorted = [...list].sort((a, b) => b.featured - a.featured);
+  grid.innerHTML = sorted.map(a => {
+    const pMin = ((a.utr_min - 1) / 15 * 100).toFixed(1);
+    const pW = ((a.utr_max - a.utr_min) / 15 * 100).toFixed(1);
+    return `<div class="card${a.featured ? ' featured' : ''}" onclick="openDetail(${a.id})">
+      <div class="card-top">
+        <div><div class="card-name">${a.name}</div><div class="card-loc">${a.city}, ${a.country}</div></div>
+        ${a.featured ? '<span class="feat-badge">Featured</span>' : ''}
+      </div>
+      <div class="utr-label">Training level: UTR ${a.utr_min}–${a.utr_max} <span style="color:#aaa;font-weight:400">(scale 1–16)</span></div>
+      <div class="utr-bar"><div class="utr-fill" style="left:${pMin}%;width:${pW}%"></div></div>
+      <div class="utr-ticks">${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>`<div class="utr-tick"><div class="utr-tick-line"></div><div class="utr-tick-num ${n>=a.utr_min&&n<=a.utr_max?'in-range':''}">${n}</div></div>`).join('')}</div>
+      <div class="utr-skill-row"><span class="utr-skill-seg">Beginner</span><span class="utr-skill-seg">Recreational</span><span class="utr-skill-seg">Competitive</span><span class="utr-skill-seg">Pro</span></div>
+      <div class="card-tags">
+        ${a.programs.slice(0, 2).map(p => `<span class="tag">${p}</span>`).join('')}
+        ${a.programs.length > 2 ? `<span class="tag">+${a.programs.length - 2} more</span>` : ''}
+      </div>
+      <div class="card-footer">
+        <span class="price">${a.price}</span>
+        <button class="contact-btn" onclick="event.stopPropagation();alert('Contact form coming soon!')">Contact</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDetail(id) {
+  const a = academies.find(x => x.id === id);
+  document.getElementById('page-home').style.display = 'none';
+  document.getElementById('page-detail').style.display = 'block';
+  window.scrollTo(0, 0);
+  document.getElementById('d-name').textContent = a.name;
+  document.getElementById('d-loc').textContent = a.city + ', ' + a.country;
+  document.getElementById('d-badge').innerHTML = a.featured ? '<span class="feat-badge" style="font-size:13px;padding:5px 12px">Featured</span>' : '';
+  const pMin = ((a.utr_min - 1) / 15 * 100).toFixed(1);
+  const pW = ((a.utr_max - a.utr_min) / 15 * 100).toFixed(1);
+  document.getElementById('d-utr-fill').style.cssText = `left:${pMin}%;width:${pW}%`;
+  document.getElementById('d-utr-text').textContent = `UTR ${a.utr_min}–${a.utr_max}  (scale goes from 1 = beginner to 16 = world class)`;
+  document.getElementById('d-utr-ticks').innerHTML = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(n=>`<div class="detail-utr-tick"><div class="detail-utr-tick-line"></div><div class="detail-utr-tick-num ${n>=a.utr_min&&n<=a.utr_max?'in-range':''}">${n}</div></div>`).join('');
+  document.getElementById('d-details').innerHTML = `
+    <div class="detail-row"><span class="label">Country</span><span>${a.country}</span></div>
+    <div class="detail-row"><span class="label">City</span><span>${a.city}</span></div>
+    <div class="detail-row"><span class="label">Training intensity</span><span>${a.intensity}</span></div>
+    <div class="detail-row"><span class="label">Price estimate</span><span>${a.price}</span></div>
+    <div class="detail-row"><span class="label">Listing status</span><span style="color:${a.featured ? '#0F6E56' : '#888'}">${a.featured ? 'Featured' : 'Standard'}</span></div>
+  `;
+  document.getElementById('d-tags').innerHTML = a.programs.map(p => `<span class="tag" style="font-size:13px;padding:6px 12px">${p}</span>`).join('');
+}
+
+function closeDetail() {
+  document.getElementById('page-home').style.display = 'block';
+  document.getElementById('page-detail').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+
+renderCards(academies);
+</script>
+</body>
+</html>
